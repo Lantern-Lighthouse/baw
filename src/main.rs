@@ -15,10 +15,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut writer = std::io::BufWriter::new(file);
 
     // Header
+    writer.write_all(b"W")?;
     writer.write_all(&width.to_le_bytes())?;
+    writer.write_all(b"H")?;
     writer.write_all(&height.to_le_bytes())?;
 
     // Pixel data
+    writer.write_all(b"D")?;
     for y in 0..height {
         for x in 0..width {
             let [r, g, b, _] = rgba.get_pixel(x, y).0;
